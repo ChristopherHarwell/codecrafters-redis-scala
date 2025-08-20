@@ -12,5 +12,14 @@ object Server {
      val serverSocket = new ServerSocket()
      serverSocket.bind(new InetSocketAddress("localhost", 6379))
      val clientSocket = serverSocket.accept() // wait for client
+     val input = clientSocket.getInputStream
+     val output = clientSocket.getOutputStream
+
+     // Block until some bytes are received, then respond with a simple inline string per RESP
+     val buffer = new Array[Byte](1024)
+     val _ = input.read(buffer)
+     val response = "+PONG\r\n".getBytes("UTF-8")
+     output.write(response)
+     output.flush()
   }
 }
